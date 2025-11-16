@@ -1,0 +1,133 @@
+{
+  "dashboard": {
+    "id": null,
+    "title": "dashboard",
+    "tags": ["playwright", "cross-browser", "testing"],
+    "timezone": "browser",
+    "schemaVersion": 16,
+    "version": 0,
+    "refresh": "25s",
+    "rows": [
+      {
+        "title": "Task Metrics",
+        "height": "250px",
+        "panels": [
+          {
+            "id": 1,
+            "title": "Task Duration",
+            "type": "graph",
+            "datasource": "Prometheus",
+            "targets": [
+              {
+                "expr": "rate(automation_task_duration_seconds_sum[5m]) / rate(automation_task_duration_seconds_count[5m])",
+                "legendFormat": "Average Task Duration"
+              }
+            ],
+            "xaxis": {
+              "show": true
+            },
+            "yaxes": [
+              {
+                "format": "s",
+                "label": "Seconds",
+                "logBase": 1
+              },
+              {
+                "format": "short",
+                "logBase": 1
+              }
+            ]
+          },
+          {
+            "id": 2,
+            "title": "Task Retries",
+            "type": "graph",
+            "datasource": "Prometheus",
+            "targets": [
+              {
+                "expr": "rate(automation_task_retries_total[5m])",
+                "legendFormat": "Retries Rate"
+              }
+            ],
+            "xaxis": {
+              "show": true
+            },
+            "yaxes": [
+              {
+                "format": "short",
+                "label": "Retries",
+                "logBase": 1
+              },
+              {
+                "format": "short",
+                "logBase": 1
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "title": "Resource Pool Metrics",
+        "height": "250px",
+        "panels": [
+          {
+            "id": 3,
+            "title": "Browser Pool Size",
+            "type": "graph",
+            "datasource": "Prometheus",
+            "targets": [
+              {
+                "expr": "browser_pool_size",
+                "legendFormat": "Browser Pool Size"
+              }
+            ],
+            "xaxis": {
+              "show": true
+            },
+            "yaxes": [
+              {
+                "format": "short",
+                "label": "Count",
+                "logBase": 1
+              },
+              {
+                "format": "short",
+                "logBase": 1
+              }
+            ]
+          },
+          {
+            "id": 4,
+            "title": "Context Pool Status",
+            "type": "graph",
+            "datasource": "Prometheus",
+            "targets": [
+              {
+                "expr": "browser_context_pool_size",
+                "legendFormat": "Pool {{browser_index}} Size"
+              },
+              {
+                "expr": "browser_contexts_available",
+                "legendFormat": "Pool {{browser_index}} Available"
+              }
+            ],
+            "xaxis": {
+              "show": true
+            },
+            "yaxes": [
+              {
+                "format": "short",
+                "label": "Count",
+                "logBase": 1
+              },
+              {
+                "format": "short",
+                "logBase": 1
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
